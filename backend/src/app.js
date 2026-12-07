@@ -1,0 +1,92 @@
+'use strict';
+
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+
+const contactRoutes = require('./routes/contactRoutes');
+const enquiryRoutes = require('./routes/enquiryRoutes');
+const sanitizeInputs = require('./middleware/sanitizeMiddleware');
+const { apiLimiter } = require('./middleware/rateLimitMiddleware');
+const { notFound, errorHandler } = require('./middleware/errorMiddleware');
+
+const app = express();
+
+// Trust first proxy (required for accurate rate-limiting behind Render's reverse proxy)
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+
+// Security HTTP headers
+app.use(helmet());
+
+// Parse allowed frontend origins from FRONTEND_URL (supports comma-separated URLs)
+const normalizeOrigin = (origin) => origin.trim().replace(/\/+$/, '');
+
+const getAllowedOrigins = () => {
+  const configured = process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.split(',').map(normalizeOrigin).filter(Boolean)
+    : [];
+
+  if (configured.length > 0) {
+    return configured;
+  }
+
+  if (process.env.NODE_ENV !== 'production') {
+    return ['http://localhost:3000', 'http://localhost:5173'];
+  }
+
+  return [];
+};
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow non-browser clients (e.g., Render health checks, server-to-server calls)
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    const allowedOrigins = getAllowedOrigins();
+    const requestOrigin = normalizeOrigin(origin);
+
+    if (allowedOrigins.includes(requestOrigin)) {
+      return callback(null, true);
+    }
+
+    const corsError = new Error('Not allowed by CORS policy');
+    corsError.statusCode = 403;
+    return callback(corsError);
+  },
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Accept'],
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+
+// Body parsers with strict payload limits
+app.use(express.json({ limit: '10kb' }));
+app.use(express.urlencoded({ extended: false, limit: '10kb' }));
+
+// Sanitize inputs against NoSQL operator injection and prototype pollution
+app.use(sanitizeInputs);
+
+// Lightweight health check for Render deployment monitoring
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'JYOTI ENTERPRISES API is running',
+  });
+});
+
+// Apply general rate limiter to all /api routes
+app.use('/api', apiLimiter);
+
+// API routes
+app.use('/api/contact', contactRoutes);
+app.use('/api/enquiries', enquiryRoutes);
+
+// 404 & centralized error handling
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;
