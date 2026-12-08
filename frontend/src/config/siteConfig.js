@@ -24,10 +24,9 @@ export const siteConfig = {
   gstin: '06FMMPA5723B1ZF',
   state: 'Haryana',
   country: 'India',
-  // Kept configurable so an unconfirmed unit street address is never published prematurely
-  address: configuredAddress || null,
+  address: configuredAddress || 'Plot No. 15, Gali No. 2, Faridabad, Faridabad, Haryana-121004, India',
   addressNotice:
-    'Manufacturing unit located in Haryana, India. Confirmed facility street address is shared upon quotation and order confirmation.',
+    'Manufacturing unit located in Faridabad, Haryana, India.',
   googleMapsUrl: configuredMapsUrl || null,
   media: {
     companyLogoUrl: '/assets/logo.png',
