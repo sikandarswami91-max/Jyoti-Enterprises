@@ -22,6 +22,10 @@ app.use(helmet());
 // Parse allowed frontend origins from FRONTEND_URL (supports comma-separated URLs)
 const normalizeOrigin = (origin) => origin.trim().replace(/\/+$/, '');
 
+// Production frontend origin documented in the project configuration
+// (backend/README.md FRONTEND_URL example). Allowed explicitly — no wildcard.
+const PRODUCTION_FRONTEND_ORIGIN = 'https://jyoti-enterprises.vercel.app';
+
 const getAllowedOrigins = () => {
   const configured = process.env.FRONTEND_URL
     ? process.env.FRONTEND_URL.split(',').map(normalizeOrigin).filter(Boolean)
@@ -35,7 +39,9 @@ const getAllowedOrigins = () => {
     return ['http://localhost:3000', 'http://localhost:5173'];
   }
 
-  return [];
+  // Production fallback: allow the documented Vercel frontend origin when
+  // FRONTEND_URL is not set in Render environment variables.
+  return [PRODUCTION_FRONTEND_ORIGIN];
 };
 
 const corsOptions = {
@@ -56,8 +62,8 @@ const corsOptions = {
     corsError.statusCode = 403;
     return callback(corsError);
   },
-  methods: ['GET', 'POST', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Accept'],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
   optionsSuccessStatus: 204,
 };
 
