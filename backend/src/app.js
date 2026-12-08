@@ -70,6 +70,20 @@ app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 // Sanitize inputs against NoSQL operator injection and prototype pollution
 app.use(sanitizeInputs);
 
+// Root endpoint — simple status for uptime checks and browser health probes
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'JYOTI ENTERPRISES API is running',
+    version: '1.0.0',
+    endpoints: {
+      contact: 'POST /api/contact',
+      enquiries: 'POST /api/enquiries',
+      health: 'GET /health',
+    },
+  });
+});
+
 // Lightweight health check for Render deployment monitoring
 app.get('/health', (req, res) => {
   res.status(200).json({
