@@ -3,15 +3,15 @@ const configuredAddress = import.meta.env.VITE_COMPANY_ADDRESS?.trim();
 const configuredMapsUrl = import.meta.env.VITE_GOOGLE_MAPS_URL?.trim();
 
 if (import.meta.env.PROD && !configuredApiUrl) {
-  console.warn(
-    'VITE_API_URL is not configured. Set VITE_API_URL in your deployment environment variables.'
+  console.error(
+    'VITE_API_URL is not configured in production. Set VITE_API_URL=https://jyoti-enterprises.onrender.com in your deployment environment variables.'
   );
 }
 
 export const siteConfig = {
   companyName: 'JYOTI ENTERPRISES',
   tagline: 'Your Trusted Partner in Industrial Job Work & Precision Tool Room Solutions.',
-  apiBaseUrl: configuredApiUrl || 'http://localhost:5000',
+  apiBaseUrl: configuredApiUrl || 'https://jyoti-enterprises.onrender.com',
   email: 'cp94150@gmail.com',
   phones: [
     { label: '+91 85109 61994', raw: '8510961994', href: 'tel:+918510961994' },

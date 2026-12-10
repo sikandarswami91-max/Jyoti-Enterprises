@@ -33,6 +33,10 @@ const createTransporter = () => {
       user,
       pass,
     },
+    // Connection timeouts - prevent hanging on invalid credentials
+    timeout: 30000,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
   });
 };
 
