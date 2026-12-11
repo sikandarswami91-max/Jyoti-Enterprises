@@ -428,6 +428,10 @@ export default function Contact() {
           </motion.div>
         </div>
       </div>
-    </section>
+          {/* Google Maps Section */}
+          <div className="mt-8 text-center">
+            <h3 className="font-display text-xl font-bold text-charcoal uppercase tracking-wider mb-4">Find Our Location</h3>
+          </div>
+        </section>
   );
 }
