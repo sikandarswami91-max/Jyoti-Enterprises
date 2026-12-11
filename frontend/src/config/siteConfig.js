@@ -11,7 +11,9 @@ if (import.meta.env.PROD && !configuredApiUrl) {
 export const siteConfig = {
   companyName: 'JYOTI ENTERPRISES',
   tagline: 'Your Trusted Partner in Industrial Job Work & Precision Tool Room Solutions.',
-  apiBaseUrl: configuredApiUrl || 'https://jyoti-enterprises.onrender.com',
+  apiBaseUrl:
+    configuredApiUrl ||
+    (import.meta.env.DEV ? 'http://localhost:5000' : 'https://jyoti-enterprises.onrender.com'),
   email: 'cp94150@gmail.com',
   phones: [
     { label: '+91 85109 61994', raw: '8510961994', href: 'tel:+918510961994' },

@@ -27,6 +27,6 @@
     "express-validator": "^7.2.1",
     "helmet": "^8.0.0",
     "mongoose": "^8.9.5",
-    "nodemailer": "^10.6.4"
+    "resend": "^6.43.2"
   }
 }

@@ -31,12 +31,21 @@ const getAllowedOrigins = () => {
     ? process.env.FRONTEND_URL.split(',').map(normalizeOrigin).filter(Boolean)
     : [];
 
-  if (configured.length > 0) {
-    return configured;
-  }
+  const devOrigins = [
+    'http://localhost:3000',
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'http://127.0.0.1:3000',
+    'http://127.0.0.1:5173',
+    'http://127.0.0.1:5174',
+  ];
 
   if (process.env.NODE_ENV !== 'production') {
-    return ['http://localhost:3000', 'http://localhost:5173'];
+    return Array.from(new Set([...configured, ...devOrigins]));
+  }
+
+  if (configured.length > 0) {
+    return configured;
   }
 
   // Production fallback: allow the documented Vercel frontend origin when
@@ -64,10 +73,12 @@ const corsOptions = {
   },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
+  credentials: true,
   optionsSuccessStatus: 204,
 };
 
 app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 // Body parsers with strict payload limits
 app.use(express.json({ limit: '10kb' }));

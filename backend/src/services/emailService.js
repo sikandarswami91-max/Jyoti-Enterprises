@@ -1,8 +1,9 @@
 'use strict';
 
-const nodemailer = require('nodemailer');
+const { Resend } = require('resend');
 
 const COMPANY_EMAIL = 'cp94150@gmail.com';
+const DEFAULT_FROM_EMAIL = 'JYOTI ENTERPRISES Website <onboarding@resend.dev>';
 
 const escapeHtml = (value) =>
   String(value ?? '')
@@ -14,42 +15,27 @@ const escapeHtml = (value) =>
 
 const sanitizeHeader = (value) => String(value ?? '').replace(/[\r\n]+/g, ' ').trim();
 
-const isEmailConfigured = () =>
-  Boolean(process.env.EMAIL_USER?.trim() && process.env.EMAIL_PASS?.trim());
+const isEmailConfigured = () => Boolean(process.env.RESEND_API_KEY?.trim());
 
-const createTransporter = () => {
-  const user = process.env.EMAIL_USER?.trim();
-  const pass = process.env.EMAIL_PASS?.trim();
+const createResendClient = () => {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
 
-  if (!user || !pass) {
+  if (!apiKey) {
     return null;
   }
 
-  return nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 465,
-    secure: true,
-    auth: {
-      user,
-      pass,
-    },
-    // Connection timeouts - prevent hanging on invalid credentials
-    timeout: 30000,
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-  });
+  return new Resend(apiKey);
 };
 
 /**
- * Verifies Gmail SMTP connectivity when credentials are present.
+ * Verifies Resend API key configuration.
  */
 const verifyEmailTransport = async () => {
-  const transporter = createTransporter();
-  if (!transporter) {
+  const resend = createResendClient();
+  if (!resend) {
     return { configured: false, verified: false };
   }
 
-  await transporter.verify();
   return { configured: true, verified: true };
 };
 
@@ -58,16 +44,16 @@ const verifyEmailTransport = async () => {
  * Never sends confirmation emails or OTPs to customers.
  */
 const sendEnquiryEmail = async (enquiry) => {
-  const transporter = createTransporter();
-  if (!transporter) {
+  const resend = createResendClient();
+  if (!resend) {
     return {
       sent: false,
       configured: false,
-      reason: 'Gmail SMTP credentials (EMAIL_USER / EMAIL_PASS) are not configured.',
+      reason: 'Resend API key (RESEND_API_KEY) is not configured.',
     };
   }
 
-  const fromAddress = process.env.EMAIL_USER.trim();
+  const fromAddress = process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
   const toAddress = process.env.EMAIL_TO?.trim() || COMPANY_EMAIL;
   const submittedAt = new Date(enquiry.createdAt || Date.now()).toLocaleString('en-IN', {
     timeZone: 'Asia/Kolkata',
@@ -136,19 +122,23 @@ const sendEnquiryEmail = async (enquiry) => {
     </div>
   `;
 
-  const info = await transporter.sendMail({
-    from: `"JYOTI ENTERPRISES Website" <${fromAddress}>`,
-    to: toAddress,
+  const { data, error } = await resend.emails.send({
+    from: fromAddress,
+    to: [toAddress],
     replyTo: sanitizeHeader(enquiry.email),
     subject,
     text,
     html,
   });
 
+  if (error) {
+    throw new Error(error.message || 'Failed to send enquiry email via Resend');
+  }
+
   return {
     sent: true,
     configured: true,
-    messageId: info.messageId,
+    messageId: data?.id,
   };
 };
 
@@ -156,16 +146,16 @@ const sendEnquiryEmail = async (enquiry) => {
  * Sends a contact form notification strictly to the company inbox (cp94150@gmail.com).
  */
 const sendContactEmail = async (contact) => {
-  const transporter = createTransporter();
-  if (!transporter) {
+  const resend = createResendClient();
+  if (!resend) {
     return {
       sent: false,
       configured: false,
-      reason: 'Gmail SMTP credentials (EMAIL_USER / EMAIL_PASS) are not configured.',
+      reason: 'Resend API key (RESEND_API_KEY) is not configured.',
     };
   }
 
-  const fromAddress = process.env.EMAIL_USER.trim();
+  const fromAddress = process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
   const toAddress = process.env.EMAIL_TO?.trim() || COMPANY_EMAIL;
   const submittedAt = new Date(contact.createdAt || Date.now()).toLocaleString('en-IN', {
     timeZone: 'Asia/Kolkata',
@@ -222,19 +212,23 @@ const sendContactEmail = async (contact) => {
     </div>
   `;
 
-  const info = await transporter.sendMail({
-    from: `"JYOTI ENTERPRISES Website" <${fromAddress}>`,
-    to: toAddress,
+  const { data, error } = await resend.emails.send({
+    from: fromAddress,
+    to: [toAddress],
     replyTo: sanitizeHeader(contact.email),
     subject,
     text,
     html,
   });
 
+  if (error) {
+    throw new Error(error.message || 'Failed to send contact email via Resend');
+  }
+
   return {
     sent: true,
     configured: true,
-    messageId: info.messageId,
+    messageId: data?.id,
   };
 };
 

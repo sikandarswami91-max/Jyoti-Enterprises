@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import AboutUs from './components/AboutUs';
 import Services from './components/Services';
 import Products from './components/Products';
+import Gallery from './components/Gallery';
 import Machinery from './components/Machinery';
 import WhyChooseUs from './components/WhyChooseUs';
 import Contact from './components/Contact';
@@ -41,6 +42,7 @@ export default function App() {
           <AboutUs />
           <Services onOpenEnquiry={handleOpenEnquiry} />
           <Products onOpenEnquiry={handleOpenEnquiry} />
+          <Gallery onOpenEnquiry={handleOpenEnquiry} />
           <Machinery />
           <WhyChooseUs />
           <Contact />

@@ -26,31 +26,35 @@ export default function Hero() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col justify-center lg:col-span-6"
           >
-            <p className="text-xs font-semibold tracking-wider text-brand-blue uppercase">
-              Industrial Tool Room &amp; Precision Machining · {siteConfig.state}, {siteConfig.country}
-            </p>
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-brand-blue/15 bg-brand-blue/5 px-3.5 py-1.5">
+              <span className="h-2 w-2 rounded-full bg-brand-orange" aria-hidden="true" />
+              <p className="text-[11px] font-semibold tracking-wider text-brand-blue uppercase">
+                Industrial Tool Room &amp; Precision Machining · {siteConfig.state}, {siteConfig.country}
+              </p>
+            </div>
 
             <h1
-              className="mt-4 font-display font-extrabold tracking-tight text-charcoal text-balance"
-              style={{ fontSize: 'clamp(2.25rem, 4vw, 3.5rem)', lineHeight: 1.08 }}
+              className="mt-5 font-display font-semibold tracking-tight text-charcoal text-balance"
+              style={{ fontSize: 'clamp(2.15rem, 3.6vw, 3.15rem)', lineHeight: 1.15 }}
             >
-              Engineering Precision. Building Industrial Excellence.
+              Engineering Precision.{' '}
+              <span className="text-brand-blue">Building Industrial Excellence.</span>
             </h1>
 
-            <p className="mt-4 text-lg font-semibold leading-snug text-brand-blue">
+            <p className="mt-4 text-base font-medium leading-relaxed text-slate-700 sm:text-lg">
               Your Trusted Partner in Industrial Job Work &amp; Precision Tool Room Solutions.
             </p>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
               Jyoti Enterprises specializes in precision tool room work, industrial job work and
               customized metal components. We are committed to quality, precision and reliable
               delivery.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href="#products"
-                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-orange px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-orange-hover whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand-orange px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-brand-orange-hover hover:shadow-md whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
               >
                 Explore Our Products
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -58,11 +62,26 @@ export default function Hero() {
 
               <a
                 href="#contact"
-                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-brand-blue bg-white px-6 py-3 text-sm font-semibold text-brand-blue transition-colors duration-150 hover:bg-brand-blue hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-charcoal shadow-2xs transition-colors duration-150 hover:border-brand-blue hover:text-brand-blue whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
               >
-                <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                <PhoneCall className="h-4 w-4 text-brand-blue" aria-hidden="true" />
                 Contact Us
               </a>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-200/80 pt-5 text-xs font-medium text-slate-600">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                CNC &amp; VMC Precision
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-blue" aria-hidden="true" />
+                Custom Batch Job Work
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" aria-hidden="true" />
+                On-Time Delivery
+              </span>
             </div>
           </motion.div>
 
@@ -73,7 +92,7 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <div className="relative flex h-full min-h-[360px] flex-col justify-between overflow-hidden rounded-xl border border-sky-200/80 bg-[radial-gradient(circle_at_center,#a8d8ee_0%,#d9effa_50%,#f8fcff_100%)] p-6 shadow-lg sm:min-h-[430px] sm:p-8">
+            <div className="relative flex h-full min-h-[360px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-[radial-gradient(circle_at_center,#a8d8ee_0%,#d9effa_50%,#f8fcff_100%)] p-6 shadow-xl sm:min-h-[430px] sm:p-8">
               {/* Subtle Blue & Orange gradient overlay */}
               <div
                 className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-brand-blue/15 via-transparent to-brand-orange/12"
