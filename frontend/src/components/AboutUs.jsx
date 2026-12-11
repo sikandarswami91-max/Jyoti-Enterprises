@@ -16,7 +16,7 @@ export default function AboutUs() {
             <p className="text-xs font-semibold tracking-wider text-brand-orange uppercase">
               About Jyoti Enterprises
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-charcoal sm:text-4xl text-balance">
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl text-balance">
               Built on Shop-Floor Discipline &amp; Dimensional Accuracy
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
@@ -29,6 +29,22 @@ export default function AboutUs() {
               and drilling equipment, enabling controlled machining from raw casting or bar stock to
               finished industrial components.
             </p>
+
+            {/* Non-background isolated shop-floor component visual */}
+            <div className="mt-8 flex items-center gap-6">
+              <img
+                src="/assets/products/cast-coupling-assembly.png"
+                alt="Cast iron coupling assembly machined at Jyoti Enterprises"
+                loading="lazy"
+                className="h-28 w-28 object-contain drop-shadow-[0_10px_18px_rgba(15,61,115,0.18)]"
+              />
+              <img
+                src="/assets/products/ci-ring-cup.png"
+                alt="Precision turned C.I. ring cup"
+                loading="lazy"
+                className="h-24 w-24 object-contain drop-shadow-[0_10px_18px_rgba(15,61,115,0.18)]"
+              />
+            </div>
           </motion.div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
@@ -44,7 +60,7 @@ export default function AboutUs() {
                 <span className="font-mono text-xs font-semibold text-brand-orange">
                   {item.number}
                 </span>
-                <h3 className="mt-2 font-display text-lg font-bold text-charcoal">
+                <h3 className="mt-2 font-display text-lg font-semibold text-charcoal">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
