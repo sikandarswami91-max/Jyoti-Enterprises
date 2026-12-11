@@ -31,7 +31,7 @@ export const siteConfig = {
     'Manufacturing unit located in Faridabad, Haryana, India.',
   googleMapsUrl:
     configuredMapsUrl ||
-    'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d224458.9080588417!2d77.15015993159254!3d28.474413358916415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDIwJzIwLjIiTiA3N8KwMTYnNDYuMSJF!5e0!3m2!1sen!2sin!4v1797009523344!5m2!1sen!2sin',
+    'https://maps.google.com/maps?q=28.3389301%2C77.2794771&z=17&hl=en',
   media: {
     companyLogoUrl: '/assets/logo.png',
     companyFullLogoUrl: '/assets/logo.png',
