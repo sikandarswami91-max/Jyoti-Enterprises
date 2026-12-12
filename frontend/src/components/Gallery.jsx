@@ -2,92 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Maximize2, MessageSquare, X } from 'lucide-react';
 
-const GALLERY_ITEMS = [
-  {
-    id: 'brake-drum-machined',
-    title: 'Precision Machined Brake Drum',
-    category: 'Cast Iron & Automotive',
-    image: '/products/brake-drum-machined.jpg',
-    description: 'Heavy-duty CNC machined cast iron brake drum with precision bore and bolt pattern.',
-  },
-  {
-    id: 'cnc-turned-shaft',
-    title: 'CNC Turned Steel Shaft',
-    category: 'CNC Turning',
-    image: '/products/cnc-turned-shaft.jpg',
-    description: 'Stepped stainless steel industrial shaft with precision threading and knurling.',
-  },
-  {
-    id: 'precision-brass-bushings',
-    title: 'Precision Brass Bushings',
-    category: 'Turned Sleeves',
-    image: '/products/precision-brass-bushings.jpg',
-    description: 'Custom-turned brass bushings, flanged sleeves, and wear-resistant spacers.',
-  },
-  {
-    id: 'custom-steel-flange',
-    title: 'Custom Steel Pipe Flange',
-    category: 'Heavy Machining',
-    image: '/products/custom-steel-flange.jpg',
-    description: 'Raised-face carbon steel flange with precision-drilled bolt holes and serrated face.',
-  },
-  {
-    id: 'helical-spur-gears',
-    title: 'Hardened Spur & Helical Gears',
-    category: 'Gear Machining',
-    image: '/products/helical-spur-gears.jpg',
-    description: 'High-strength hardened steel spur and helical gears for industrial power transmission.',
-  },
-  {
-    id: 'hydraulic-manifold-block',
-    title: 'Hydraulic Manifold Block',
-    category: 'VMC Milling',
-    image: '/products/hydraulic-manifold-block.jpg',
-    description: 'Multi-axis CNC milled aluminum hydraulic manifold block with precision ported holes.',
-  },
-  {
-    id: 'injection-mold-die',
-    title: 'Injection Mold Die Cavity',
-    category: 'Tool Room',
-    image: '/products/injection-mold-die.jpg',
-    description: 'Mirror-polished hardened tool steel injection mold die cavity.',
-  },
-  {
-    id: 'cnc-milling-spindle',
-    title: 'VMC Vertical Milling',
-    category: 'Shop Floor',
-    image: '/products/cnc-milling-spindle.jpg',
-    description: 'High-speed vertical milling operation on precision steel components.',
-  },
-  {
-    id: 'lathe-turning-operation',
-    title: 'Precision Lathe Turning',
-    category: 'Shop Floor',
-    image: '/products/lathe-turning-operation.jpg',
-    description: 'CNC lathe turning of cylindrical industrial components to tight tolerances.',
-  },
-  {
-    id: 'die-casting-fixture',
-    title: 'Jigs & Die-Casting Fixtures',
-    category: 'Tool Room',
-    image: '/products/die-casting-fixture.jpg',
-    description: 'Custom hardened steel jigs and locating fixtures for repeatable batch production.',
-  },
-  {
-    id: 'ss-valve-body',
-    title: 'Stainless Steel Valve Body',
-    category: 'Custom Couplings',
-    image: '/products/ss-valve-body.jpg',
-    description: 'CNC-machined SS316 industrial valve body with flanged bore and threaded ports.',
-  },
-  {
-    id: 'quality-inspection-micrometer',
-    title: 'Metrology & Quality Control',
-    category: 'Quality Assurance',
-    image: '/products/quality-inspection-micrometer.jpg',
-    description: '100% dimensional inspection using calibrated digital micrometers and surface plates.',
-  },
-];
+const GALLERY_ITEMS = [];
 
 export default function Gallery({ onOpenEnquiry }) {
   const [selectedItem, setSelectedItem] = useState(null);
@@ -98,18 +13,7 @@ export default function Gallery({ onOpenEnquiry }) {
       className="border-b border-slate-200 bg-white py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wider text-brand-orange uppercase">
-            Precision Showcase
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl">
-            Machined Components &amp; Tool Room Gallery
-          </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-            Explore our range of brake drums, CNC turned parts, tool room dies, and quality-inspected
-            industrial job work.
-          </p>
-        </div>
+        
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {GALLERY_ITEMS.map((item) => (

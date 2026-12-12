@@ -14,9 +14,9 @@ export const siteConfig = {
   apiBaseUrl:
     configuredApiUrl ||
     (import.meta.env.DEV ? 'http://localhost:5000' : 'https://jyoti-enterprises.onrender.com'),
-  email: 'cp94150@gmail.com',
+  email: 'jyotienterprises0010@gmail.com',
   phones: [
-    { label: '+91 85109 61994', raw: '8510961994', href: 'tel:+918510961994' },
+    { label: '+91 85950 23360', raw: '8595023360', href: 'tel:+918595023360' },
     { label: '+91 87964 72362', raw: '8796472362', href: 'tel:+918796472362' },
   ],
   whatsappNumber: '918595023360',
