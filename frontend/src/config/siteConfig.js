@@ -16,11 +16,10 @@ export const siteConfig = {
     (import.meta.env.DEV ? 'http://localhost:5000' : 'https://jyoti-enterprises.onrender.com'),
   email: 'jyotienterprises0010@gmail.com',
   phones: [
-    { label: '+91 85950 23360', raw: '8595023360', href: 'tel:+918595023360' },
     { label: '+91 87964 72362', raw: '8796472362', href: 'tel:+918796472362' },
   ],
-  whatsappNumber: '918595023360',
-  whatsappDisplay: '8595023360',
+  whatsappNumber: '918796472362',
+  whatsappDisplay: '918796472362',
   whatsappDefaultMessage:
     'Hello Jyoti Enterprises, I would like to enquire about your industrial products and services.',
   gstin: '06FMMPA5723B1ZF',
